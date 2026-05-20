@@ -50,9 +50,9 @@ poc-generator/
 
 ## Cómo dispararlo
 
-### Desde N8N (producción)
+### Desde N8N
 
-Nodo HTTP Request en N8N:
+El campo `ref` determina el ambiente. Nodo HTTP Request en N8N:
 
 ```
 POST https://api.github.com/repos/SmartJob-Latam/poc-generator/actions/workflows/generate.yml/dispatches
@@ -60,7 +60,9 @@ Authorization: Bearer <GH_TOKEN>
 Content-Type: application/json
 
 {
-  "ref": "main",
+  "ref": "develop",   ← DEV  (usa environment: staging  → project smartfps)
+  "ref": "main",      ← PROD (usa environment: production → project smartforge-491317)
+
   "inputs": {
     "prompt":         "Sistema de gestión de inventario con alertas de stock...",
     "requirement_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -69,6 +71,9 @@ Content-Type: application/json
   }
 }
 ```
+
+> El workflow selecciona automáticamente el GitHub Environment según el branch:
+> `main` → `production` | cualquier otro → `staging`
 
 ### Manual (para pruebas)
 
@@ -91,13 +96,13 @@ Ir a **GitHub → poc-generator → Settings → Secrets and variables → Actio
 | `GH_TOKEN` | GitHub PAT para crear repos y Pages | Ver sección abajo |
 | `WORKFLOW_STATUS_API_KEY` | API key del microservicio workflow-status | Ver sección abajo |
 
-#### Variables
+#### Variables (por environment)
 
-| Variable | Descripción | Valor |
-|----------|-------------|-------|
-| `WORKFLOW_STATUS_URL` | URL del Cloud Run workflow-status | Ver sección abajo |
-| `VERTEX_PROJECT_ID` | Proyecto GCP donde está habilitado Vertex AI | `smartfps` (DEV) / `smartforge-491317` (PROD) |
-| `VERTEX_REGION` | Región de Vertex AI | `us-east5` |
+| Variable | `staging` (DEV) | `production` (PROD) |
+|----------|-----------------|---------------------|
+| `WORKFLOW_STATUS_URL` | URL DEV de workflow-status | URL PROD de workflow-status |
+| `VERTEX_PROJECT_ID` | `smartfps` | `smartforge-491317` |
+| `VERTEX_REGION` | `us-east5` | `us-east5` |
 
 ---
 

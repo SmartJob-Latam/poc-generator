@@ -33,6 +33,7 @@ jobs:
     name: Generar POC
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
 
     env:
       REQUIREMENT_ID: ${{ inputs.requirement_id }}
