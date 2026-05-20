@@ -1,0 +1,19 @@
+The REQUIREMENT below is the source of truth. It defines the business domain,
+the entities, the workflows, and what matters to the user. Everything you build
+must serve that requirement — not the template.
+
+The `example/` directory contains a reference single-page HTML application.
+Use it exclusively as a visual and technical scaffold: copy its structure,
+Tailwind classes, JavaScript patterns, dark mode, and UI components.
+Do NOT carry over its content, domain, data, or page names.
+
+Steps:
+1. Read `example/INSTRUCTIONS.md` — technical rules and output checklist.
+2. Read `example/CLAUDE.md` — architecture reference and UI pattern library.
+3. Read `example/index.html` — visual and code reference.
+4. Build `index.html` at the workspace root driven entirely by the REQUIREMENT.
+   Pages, entities, workflows, data, labels, and metrics must all come from the
+   requirement. The template only tells you how to build — the requirement tells
+   you what to build.
+
+REQUIREMENT:
